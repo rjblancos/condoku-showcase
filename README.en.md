@@ -1,146 +1,138 @@
 # Condoku · Condominium management
 
 > Dues, collections, real double-entry accounting, QR-code gate access and
-> technical support, in one system built phone-first. For Spanish-speaking
-> Latin America, starting with Venezuela — and ready to adapt to other
+> technical support, in a single phone-first system. For Spanish-speaking
+> Latin America, starting with Venezuela, and ready to adapt to other
 > countries without issue.
 
-**Status:** actively being built, available for guided demos ·
+**Status:** live, with a public demo for 8 roles ·
 **Proprietary system** by Kusarive Solutions LLC ·
 [Versión en español](README.md) ·
-[Showcase page](https://rjblancos.github.io/condoku-showcase/) ·
-**[Download the presentation (PDF, in Spanish)](presentacion/Condoku-presentacion.pdf)** (18 slides)
+[Presentation page](https://rjblancos.github.io/condoku-showcase/) ·
+**[Try the live demo](https://demo.condoku.com)** ·
+**[Download the PDF presentation](presentacion/Condoku-presentacion.pdf)** (in Spanish)
 
 ---
 
-![Payments](capturas/pagos.jpg)
+![Administrator dashboard](capturas/admin-panel.jpg)
 
-*The administrator approves or voids a payment in seconds. Test data; the
-interface is in Spanish.*
+*The administrator sees at a glance what was collected this month, overdue
+balances, open tickets and who is on site right now. Sample condominium from
+the public demo, with made-up data; the interface is in Spanish.*
 
 ## What it solves
 
-Managing a condominium today is a puzzle: spreadsheets only their author
-understands, payment proofs that get lost in a WhatsApp chat, a dollar
-exchange rate that changes daily and nobody records, and a paper logbook at
-the gate that nobody can check from home. The result: owners who don't know
-what they owe, and a board that doesn't trust books only the administrator can
-review.
+Running a condominium today is a puzzle: spreadsheets only their author
+understands, payment proofs lost in a chat, an exchange rate that changes every
+day and nobody records, and a paper gate log nobody can check from home. The
+result is owners who don't know what they owe and a board that doesn't trust
+books only the administrator can review.
 
-Condoku brings collections, accounting, communication and gate access into
-one platform: every action is recorded, every figure can be audited, and
-every person sees exactly what they're entitled to.
+Condoku brings collections, accounting, communication and gate access together
+in one platform: every action is recorded, every figure can be audited, and
+everyone sees exactly what concerns them.
 
 ## What it does
 
-- **Collections by proof of payment or online.** The owner uploads their
-  proof (cash, transfer, local mobile payment or a dollar wire) and the administrator
-  approves it with one click. The payment is applied automatically to the
-  oldest outstanding invoices (FIFO), the balance updates itself, and there's
+- **Collections with payment proof.** Owners upload their proof and the
+  administrator approves it in one click. The payment is applied to the
+  oldest receipts with a balance, the balance updates instantly, and there is
   a notification at every step.
-- **Real double-entry accounting.** A general journal, ledger and trial
-  balance, with an accounting entry behind every payment, expense and
-  invoice — never a spreadsheet in disguise. An approved entry is corrected
-  with a reversing entry, never by editing the original: the history stays
-  complete. Expenses (payroll, utilities, maintenance) are drafted and
-  approved before they affect anyone's dues.
-- **Dollars and local currency on every receipt.** The day's exchange rate is
-  stored at the moment of each transaction, so a receipt from months ago
-  still shows exactly what it was worth then, with nothing to recalculate.
-  The same mechanism adapts to each country's currency and official rate
-  source.
-- **QR-code gate access.** A visitor pass is generated from the owner's
-  phone and validated at the gate by scanning the code or typing a short
-  backup code; entry and exit are both logged, within a valid time window.
-  If someone arrives without a pass, the resident gets a notification to
-  approve or reject the visit.
-- **Tickets and logbook with follow-through.** Tickets with category,
-  priority and status so a resident can report an issue and track it to
-  resolution, plus a shift logbook for front-desk and security staff, with
-  automatic notification when severity is high.
-- **Documents and notices with tiered visibility.** Bylaws, meeting minutes,
-  financial statements and notices in one place, each visible only to
-  administration, the board, owners or every resident as it should be —
-  never a board document visible to anyone by mistake. A new notice alerts
-  whoever can see it, with nobody having to check whether something's new.
-- **Towers, units and residents always up to date.** Apartments, commercial
-  units and parking spots organized by tower, with each unit's share
-  calculated proportional to area — never a flat 1/N split. A tenant who
-  moved out stops appearing on their own; while the lease lasts, it's the
-  tenant who sees the account statement and pays.
-- **One account for a whole portfolio.** A management company running
-  several condominiums onboards its team from one place and switches between
-  condominiums without logging out. Roles that handle money or data across
-  multiple condominiums require a one-time second code.
-- **Technical support with time commitments.** Four severity levels, from a
-  one-hour first response for the most urgent cases to 24 hours for what can
-  wait, with the clock paused while waiting on the customer — never "at some
-  point."
-- **One role per person.** Administrator, accountant, board member, owner,
-  tenant, front-desk staff, security guard and more: everyone signs in with
-  their own account and sees only their own condominium's data.
+- **Real double-entry accounting.** Journal, ledger and trial balance, with an
+  entry behind every payment, expense and receipt. A posted entry is corrected
+  with a reversing entry, never by editing the original. Expenses are recorded
+  as drafts and approved before they affect anyone's dues.
+- **Dollars and bolívars on every receipt.** The day's rate is stored with
+  every transaction, so a receipt from months ago stays exact without
+  recalculation. The same mechanism adapts to each country's currency.
+- **QR-code gate access.** Owners create the pass from their phone and the gate
+  validates it by scanning the code or with a short backup code. Entry, exit
+  and the visitor's photo are recorded; if someone arrives without a pass, the
+  resident approves or rejects the visit.
+- **Tickets and logbook with follow-through.** Requests with category,
+  priority, status and photo or PDF evidence, which residents follow to
+  resolution and can reopen; and a shift logbook that alerts on high severity
+  and requires a reason to close.
+- **Documents and notices with tiered visibility.** Bylaws, minutes,
+  statements and notices, each visible only to management, the board, owners
+  or all residents. A new notice alerts whoever can see it.
+- **Towers, units and residents always up to date.** Apartments, shops and
+  parking spaces per tower, with shares proportional to area; people, vehicles
+  and pets per unit, all searchable. During a lease, the tenant sees the
+  statement and pays.
+- **One portfolio, one account.** A management company with several
+  condominiums onboards its team from one place and switches between them
+  without logging out. Roles that handle money require a one-time second code.
+- **Support with time commitments.** Four severity levels, from a one-hour
+  first response for the most urgent, with the clock paused while waiting on
+  the customer.
 
 ## Screenshots
 
-| Collections | Account statement |
+| Aging report | Tickets |
 |---|---|
-| ![Payments](capturas/pagos.jpg) | ![Account statement](capturas/estado_cuenta.jpg) |
+| ![Aging](capturas/admin-morosidad.jpg) | ![Tickets](capturas/admin-tickets.jpg) |
 
-| Trial balance | Aging / delinquency |
+| Unit record | Journal entries |
 |---|---|
-| ![Balance](capturas/balance.jpg) | ![Delinquency](capturas/morosidad.jpg) |
+| ![Unit record](capturas/admin-ficha-unidad.jpg) | ![Entries](capturas/contador-asientos.jpg) |
 
-| Exchange rate | Gate access |
+| Trial balance | Owner statement |
 |---|---|
-| ![Rates](capturas/tasas.jpg) | ![Gate access](capturas/porteria.jpg) |
+| ![Trial balance](capturas/contador-balance.jpg) | ![Statement](capturas/propietario-estado-cuenta.jpg) |
 
-| Visitor passes | Tickets |
+| Access log | Board documents |
 |---|---|
-| ![Passes](capturas/pases.jpg) | ![Tickets](capturas/tickets.jpg) |
+| ![Access log](capturas/vigilante-bitacora.jpg) | ![Documents](capturas/junta-documentos.jpg) |
 
-| Logbook | Units |
+| Notices | Shift logbook |
 |---|---|
-| ![Logbook](capturas/novedades.jpg) | ![Units](capturas/unidades.jpg) |
+| ![Notices](capturas/junta-comunicados.jpg) | ![Logbook](capturas/admin-novedades.jpg) |
 
-| Directory | Management company users |
+| Management company portfolio | Condominium users |
 |---|---|
-| ![Directory](capturas/directorio.jpg) | ![Users](capturas/usuarios.jpg) |
+| ![Portfolio](capturas/administradora-contexto.jpg) | ![Users](capturas/admin-usuarios.jpg) |
 
-| Documents | Notices |
-|---|---|
-| ![Documents](capturas/documentos.jpg) | ![Notices](capturas/comunicados.jpg) |
+**On the phone:**
 
-Test environment with made-up condominiums, towers, units and residents; the
-interface is in Spanish.
+<p>
+<img src="capturas/movil/propietario-estado-cuenta.jpg" alt="Owner statement" width="190">
+<img src="capturas/movil/propietario-pase-qr.jpg" alt="Visitor pass with QR code" width="190">
+<img src="capturas/movil/propietario-ticket.jpg" alt="Resolved ticket" width="190">
+<img src="capturas/movil/vigilante-porteria.jpg" alt="Gate on the guard's phone" width="190">
+</p>
+
+Screenshots from the public demo, with a sample condominium and made-up data.
+The interface is in Spanish.
 
 ## Roles
 
-| Role | What they do |
-|---|---|
-| Administrator | Condominium, collections, accounting, users and notices. |
-| Accountant | Journal, ledger, trial balance and expenses. |
-| Board member | Reviews their condominium's books and logbook, read-only. |
-| Management company | Runs several condominiums from one account. |
-| Platform superadministrator | Exchange rates and overall settings. |
-| Platform support | Handles every customer's cases from one centralized queue. |
-| Owner | Their account statement, payments and visitor passes. |
-| Tenant | Their unit's account statement for the duration of the lease. |
-| Front-desk staff | Their shift's logbook. |
-| Security guard | Validates visitor passes and sees who is on site right now. |
+Every role can be tried in the public demo in one click, no password: each
+visitor gets their own complete condominium and can switch roles.
 
-Everyone signs in with their own account and sees only their own
-condominium's data.
+| Role | What it does | Demo |
+|---|---|---|
+| Administrator | Condominium, collections, accounting, users and notices. | [Enter](https://demo.condoku.com/demo/administrador) |
+| Owner | Their statement, payments, visitor passes and tickets. | [Enter](https://demo.condoku.com/demo/propietario) |
+| Security guard | Validates passes, logs visitors and sees who is on site. | [Enter](https://demo.condoku.com/demo/vigilante) |
+| Accountant | Journal, ledger, trial balance, payments and expenses. | [Enter](https://demo.condoku.com/demo/contador) |
+| Board | Reviews the books, documents and logbook, read-only. | [Enter](https://demo.condoku.com/demo/junta) |
+| Tenant | Their unit's statement for the length of the lease. | [Enter](https://demo.condoku.com/demo/inquilino) |
+| Front desk | Their shift logbook and the gate. | [Enter](https://demo.condoku.com/demo/conserje) |
+| Management company | Several condominiums from a single account. | [Enter](https://demo.condoku.com/demo/administradora) |
+
+The system has 11 roles in total; the public demo shows these 8.
 
 ## Technical guarantees
 
 | Area | What the system guarantees |
 |---|---|
-| **Real multi-condominium isolation** | A management company running several condominiums handles them from one account, but one condominium's data never mixes with another's. |
-| **Two-factor access** | Anyone handling money or data across multiple condominiums needs a one-time second code to sign in, on top of their password. |
-| **A log nobody can erase** | Every important action (an approved payment, a recorded expense, a permission change) lands in an insert-only table: not even an administrator can edit it afterwards. |
-| **Accounting that is never rewritten** | A posted entry is corrected with a reversing entry, never by editing the original. |
-| **Granular permissions** | 54 independent permissions: every screen requires its own, not a blanket "administrator sees everything." |
-| **Quality** | 2,487 automated tests verify isolation, permissions and accounting calculations before any change reaches production. |
+| **Multi-condominium isolation** | A management company runs several condominiums from one account, but one's data never mixes with another's. |
+| **Two-factor access** | Anyone handling money or several condominiums needs a one-time second code on top of their password. |
+| **A log nobody can erase** | Every important action lands in an insert-only table: not even an administrator can edit it afterwards. |
+| **Books that are never rewritten** | A posted entry is corrected with a reversing entry, never by editing the original. |
+| **Granular permissions** | 54 independent permissions, 40 of them adjustable per role: every screen requires its own. |
+| **Quality** | 2,597 automated tests verify isolation, permissions and accounting calculations before every change. |
 
 ## Built with
 
@@ -155,25 +147,29 @@ documentation.
 
 ## In numbers
 
-- **2,487 automated tests**, zero failures.
-- **14 roadmap epics** built and audited.
-- **11 user roles**, each with its own screens.
-- **54 granular permissions.**
+- **14 modules** in one system.
+- **11 roles**, each with its own screens (8 in the public demo).
+- **54 granular permissions**.
+- **2,597 automated tests**, zero failures.
 
 ## Ready to put your condominium's books in order?
 
-We'll show you the system live, with a test condominium set up for your case:
-how many condominiums you manage and what weighs on you most today —
-collections, accounting or gate access.
+Open the public demo right now, or write to us and we'll show you the system
+with a condominium set up for your case: how many condominiums you manage and
+what weighs on you most today, collections, accounting or gate access.
 
+- Demo: [demo.condoku.com](https://demo.condoku.com)
 - Web: [condoku.com](https://condoku.com)
 - Email: [info@condoku.com](mailto:info@condoku.com)
-- Presentation: [18-slide PDF, in Spanish](presentacion/Condoku-presentacion.pdf)
+- Presentation: [PDF, in Spanish](presentacion/Condoku-presentacion.pdf)
 
 ## What's new
 
-- **30-Oct-2026** · Documents and notices with tiered visibility by role (bylaws, meeting minutes, financial statements and notices).
-- **29-Oct-2026** · Showcase published, with a downloadable PDF presentation.
+- **Dec 5, 2026** · One-click public demo per role, no password: every visitor gets their own complete condominium, with every state of every module.
+- **Nov 5, 2026** · Photo or PDF evidence on tickets and logbook entries, visitor photo at the gate, pets per unit and search across units, directory and tickets.
+- **Nov 2, 2026** · Live in production.
+- **Oct 30, 2026** · Documents and notices with tiered visibility by role.
+- **Oct 29, 2026** · Showcase published, with its PDF presentation.
 
 Full log: [CHANGELOG.md](CHANGELOG.md).
 

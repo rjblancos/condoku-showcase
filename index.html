@@ -4,218 +4,485 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Condoku · Kusarive Solutions LLC</title>
-<meta name="description" content="Cuotas, cobranza, contabilidad de partida doble, portería con código QR y soporte técnico, en un solo sistema pensado para el teléfono.">
+<meta name="description" content="Administración de condominios: cobranza con comprobante, contabilidad de partida doble, dólares y bolívares, portería con QR y soporte, pensado para el teléfono.">
+<meta property="og:title" content="Condoku · cuotas, cobranza y cuentas claras">
+<meta property="og:description" content="Cobranza, contabilidad, portería con QR y comunicación del condominio. Demo pública con 8 perfiles.">
+<meta property="og:image" content="https://rjblancos.github.io/condoku-showcase/capturas/admin-panel.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f4;--card:#fff;--txt:#161d1a;--suave:#57625c;--linea:#dde3de;--acento:#1f6f5c;--acento-txt:#ffffff;--ok:#1f6f5c}
-@media (prefers-color-scheme:dark){:root{--bg:#10140f;--card:#1a211b;--txt:#eef1ea;--suave:#9fac9d;--linea:#2b352c;--acento:#3fa58a;--ok:#3fa58a}}
+:root{--acento:#1f6f5c;--acento-2:#c96f2d;--acento-3:#2f9e6e;--bg:#f6f7f4;--card:#ffffff;--txt:#1c2321;--suave:#55605b;--linea:#d6ddd8;--tinta-acento:#1a5e4e;--sombra:0 1px 2px rgba(12,21,48,.06),0 12px 32px -12px rgba(12,21,48,.18);--hero:linear-gradient(160deg,#e3efe9 0%,#f6f7f4 55%,#fbf1e7 100%);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121715;--card:#1a211e;--txt:#e8ece9;--suave:#a3afa9;--linea:#2c3732;--tinta-acento:#5fc2a8;--sombra:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);--hero:linear-gradient(160deg,#173229 0%,#121715 60%,#241a12 100%);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121715;--card:#1a211e;--txt:#e8ece9;--suave:#a3afa9;--linea:#2c3732;--tinta-acento:#5fc2a8;--sombra:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);--hero:linear-gradient(160deg,#173229 0%,#121715 60%,#241a12 100%);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.envoltura{max-width:1040px;margin:0 auto;padding:0 16px}
-header{padding:28px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.marca{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
-.marca span{background:var(--acento);color:var(--acento-txt);border-radius:6px;padding:2px 7px;margin-right:6px}
-.idioma button{background:none;border:1px solid var(--linea);color:var(--txt);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:.85rem}
-.idioma button[aria-pressed=true]{background:var(--txt);color:var(--bg)}
-.idioma{display:flex;gap:6px;flex-shrink:0}
-.portada{padding:48px 0 24px}
-h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
-.lema{font-size:1.15rem;color:var(--suave);max-width:680px;margin:0}
-.estado{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:.9rem;color:var(--suave)}
-.estado i{width:9px;height:9px;border-radius:50%;background:var(--ok);display:inline-block}
-.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:32px 0 8px}
-.cifra{background:var(--card);border:1px solid var(--linea);border-radius:14px;padding:18px 20px}
-.cifra b{display:block;font-size:2rem;letter-spacing:-.02em}
-.cifra small{color:var(--suave)}
-.nota{font-size:.82rem;color:var(--suave);margin:4px 0 0}
-h2{font-size:1.5rem;margin:56px 0 16px;letter-spacing:-.01em}
-.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.bloque{background:var(--card);border:1px solid var(--linea);border-radius:14px;padding:18px 20px}
-.bloque h3{margin:0 0 6px;font-size:1.02rem}
-.bloque p{margin:0;color:var(--suave);font-size:.95rem}
-.par{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-.par figure{margin:0}
-.par img{width:100%;height:auto;border-radius:12px;border:1px solid var(--linea);display:block}
-.par figcaption{font-size:.85rem;color:var(--suave);margin-top:6px}
-@media (max-width:720px){.par{grid-template-columns:1fr}}
-.pila{display:grid;gap:14px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
-td{padding:12px 16px;border-top:1px solid var(--linea);vertical-align:top;font-size:.95rem}
-tr:first-child td{border-top:0}
-td:first-child{font-weight:700;white-space:nowrap;width:1%}
-.contacto{background:var(--card);border:1px solid var(--linea);border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.contacto a{color:var(--txt);font-weight:600}
-.boton{background:var(--acento);color:var(--acento-txt)!important;text-decoration:none;border-radius:10px;padding:10px 16px}
-footer{padding:40px 0;color:var(--suave);font-size:.85rem}
-[data-en]{display:none}
-html[lang=en] [data-es]{display:none}
-html[lang=en] [data-en]{display:revert}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--tinta-acento)}
+.envoltura{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+html:not([lang=en]) [data-en]{display:none!important}
+html[lang=en] [data-es]{display:none!important}
 .cifra b[data-en]{display:none}html[lang=en] .cifra b[data-es]{display:none}html[lang=en] .cifra b[data-en]{display:block}
-@media (max-width:720px){td:first-child{white-space:normal}}
-.ancha{margin:24px 0 8px}.ancha img{width:100%;height:auto;border-radius:14px;border:1px solid var(--linea);display:block}
-.cta{background:var(--card);border:1px solid var(--linea);border-radius:14px;padding:28px;margin-top:8px}
-.cta h3{margin:0 0 6px;font-size:1.3rem}.cta p{margin:0 0 16px;color:var(--suave)}
-.descarga{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--acento);color:var(--acento-txt);text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:700}
-.descarga small{font-weight:400;opacity:.85}
-@media (max-width:440px){.marca .sub{display:none!important}}
-.novedades{list-style:none;padding:0;margin:0;border-left:3px solid var(--acento);padding-left:18px}.novedades li{margin:0 0 10px;color:var(--suave)}.novedades b{color:var(--txt);margin-right:6px}
+
+/* Cabecera */
+.barra{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--linea) 70%,transparent)}
+.barra .envoltura{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}.marca img{height:32px;width:auto}
+.nav{display:flex;gap:22px;font-size:.92rem;font-weight:600}
+.nav a{color:var(--suave);text-decoration:none}.nav a:hover{color:var(--txt)}
+.acciones{display:flex;gap:8px;align-items:center}
+.pill{background:none;border:1px solid var(--linea);color:var(--txt);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:600}
+.pill[aria-pressed=true]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+@media (max-width:900px){.nav{display:none}}
+
+/* Portada */
+.portada{background:var(--hero);overflow:hidden;position:relative}
+.portada .envoltura{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center;padding-block:72px 88px}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-acento);background:color-mix(in srgb,var(--acento) 12%,transparent);padding:6px 12px;border-radius:999px}
+.etiqueta i{width:8px;height:8px;border-radius:50%;background:var(--acento-3);box-shadow:0 0 0 4px color-mix(in srgb,var(--acento-3) 25%,transparent)}
+h1{font-size:clamp(2.3rem,5.2vw,3.9rem);line-height:1.04;letter-spacing:-.028em;margin:18px 0 18px;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acento),#2f9e6e 50%,var(--acento-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lema{font-size:1.16rem;color:var(--suave);max-width:560px;margin:0}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 20px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-1{background:var(--acento);color:#fff;box-shadow:0 10px 24px -10px var(--acento)}
+.btn-2{background:var(--card);color:var(--txt);border:1px solid var(--linea)}
+.btn small{font-weight:500;opacity:.8}
+.btn svg{width:18px;height:18px}
+.sello{margin-top:22px;font-size:.88rem;color:var(--suave)}
+
+.escena{position:relative;min-height:440px}
+.portatil{position:relative;border-radius:16px 16px 6px 6px;background:#0c1530;padding:10px 10px 0;box-shadow:0 40px 80px -30px rgba(12,21,48,.55);transform:perspective(1600px) rotateY(-11deg) rotateX(4deg);transform-origin:left center}
+.portatil img{border-radius:8px 8px 0 0;aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
+.portatil::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-14px;height:14px;background:linear-gradient(#c8d1e6,#9aa6c2);border-radius:0 0 18px 18px}
+.telefono{position:absolute;right:-6px;bottom:-34px;width:31%;min-width:150px;border-radius:30px;background:#0c1530;padding:8px;box-shadow:0 30px 60px -20px rgba(12,21,48,.6)}
+.telefono img{border-radius:23px;aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.aviso-flot{position:absolute;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--linea);border-radius:14px;padding:10px 14px;box-shadow:var(--sombra);font-size:.82rem;line-height:1.3;animation:flota 6s ease-in-out infinite}
+.aviso-flot b{display:block;font-size:.86rem}
+.aviso-flot span{color:var(--suave)}
+.aviso-flot .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.af1{left:-26px;top:22px}.af2{left:6%;bottom:-6px;animation-delay:-2s}.af3{right:24%;top:-18px;animation-delay:-4s}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.aviso-flot{animation:none}.btn,.revela{transition:none!important}}
+@media (max-width:960px){.portada .envoltura{grid-template-columns:1fr;padding-block:48px 80px}.escena{margin-top:20px;min-height:0}.portatil{transform:none}.af1{left:0}.af3{display:none}}
+@media (max-width:520px){.aviso-flot{font-size:.74rem;padding:8px 10px}.af2{display:none}.telefono{width:36%;right:-4px}}
+
+/* Cifras */
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-44px;position:relative;z-index:2}
+.cifra{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:20px 22px;box-shadow:var(--sombra)}
+.cifra b{display:block;font-size:2.4rem;line-height:1.1;letter-spacing:-.03em;font-weight:800;color:var(--tinta-acento)}
+.cifra small{color:var(--suave);font-size:.92rem}
+.nota{font-size:.82rem;color:var(--suave);margin:10px 0 0}
+@media (max-width:760px){.cifras{grid-template-columns:1fr 1fr}}
+
+/* Secciones */
+section{padding-block:84px 8px}
+.cab{max-width:760px;margin-bottom:34px}
+.sobre{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acento-2);margin:0 0 10px}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+.cab p{color:var(--suave);font-size:1.06rem;margin:0}
+h3{font-size:1.06rem;margin:0 0 6px;letter-spacing:-.01em}
+
+.problemas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.problema{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:22px}
+.problema .n{font-size:.8rem;font-weight:800;color:var(--acento-2)}
+.problema p{color:var(--suave);font-size:.95rem;margin:0}
+@media (max-width:960px){.problemas{grid-template-columns:1fr 1fr}}@media (max-width:560px){.problemas{grid-template-columns:1fr}}
+
+.modulos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.modulo{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:22px;transition:transform .2s,box-shadow .2s}
+.modulo:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.modulo .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;color:#fff}
+.modulo .ic svg{width:22px;height:22px}
+.modulo p{color:var(--suave);font-size:.94rem;margin:0}
+.c1{background:var(--acento)}.c2{background:var(--acento-2)}.c3{background:var(--acento-3)}.c4{background:#5b6bbf}.c5{background:#1b8a9c}.c6{background:#b4475b}
+@media (max-width:960px){.modulos{grid-template-columns:1fr 1fr}}@media (max-width:560px){.modulos{grid-template-columns:1fr}}
+
+/* Flujo de cobranza */
+.flujo-cobro{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--card);border:1px solid var(--linea);border-radius:20px;overflow:hidden;box-shadow:var(--sombra)}
+.paso{padding:24px 20px;border-right:1px solid var(--linea);position:relative}
+.paso:last-child{border-right:0}
+.paso b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--acento) 14%,transparent);color:var(--tinta-acento);font-size:.9rem;margin-bottom:10px}
+.paso h3{font-size:1rem}
+.paso p{margin:0;color:var(--suave);font-size:.9rem}
+@media (max-width:960px){.flujo-cobro{grid-template-columns:1fr}.paso{border-right:0;border-bottom:1px solid var(--linea)}.paso:last-child{border-bottom:0}}
+
+/* Roles */
+.roles{background:var(--card);border:1px solid var(--linea);border-radius:24px;padding:14px;box-shadow:var(--sombra)}
+.pestanas{display:flex;gap:6px;overflow-x:auto;padding:4px;scrollbar-width:thin}
+.pestanas button{flex-shrink:0;border:0;background:none;color:var(--suave);font:inherit;font-weight:700;font-size:.9rem;padding:10px 16px;border-radius:12px;cursor:pointer}
+.pestanas button[aria-selected=true]{background:var(--acento);color:#fff}
+.pestanas button:focus-visible{outline:2px solid var(--acento-2);outline-offset:2px}
+.rol{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;padding:22px 14px 14px;align-items:center}
+.rol .pantallas{position:relative}.rol .pantallas:has(.mov){padding-right:14%}
+.rol .pantallas .esc{border-radius:12px;border:1px solid var(--linea);box-shadow:var(--sombra);aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
+.rol .pantallas .mov{position:absolute;right:0;bottom:-18px;width:26%;border-radius:22px;border:6px solid #0c1530;box-shadow:var(--sombra);aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.rol h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:8px}
+.rol .desc{color:var(--suave);margin:0 0 16px}
+.rol ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px}
+.rol li{display:flex;gap:10px;font-size:.95rem}
+.rol li::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--acento-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+@media (max-width:900px){.rol{grid-template-columns:1fr}.rol .pantallas{margin-bottom:24px}}
+
+/* Galería */
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;grid-auto-flow:dense;align-items:start}
+.galeria figure{margin:0;background:var(--card);border:1px solid var(--linea);border-radius:16px;overflow:hidden;cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.galeria figure:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.galeria img{aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%;border-bottom:1px solid var(--linea)}
+.galeria figcaption{padding:12px 14px;font-size:.88rem;color:var(--suave)}
+.galeria .ancha{grid-column:span 2;grid-row:span 2}
+@media (max-width:900px){.galeria{grid-template-columns:1fr 1fr}.galeria .ancha{grid-column:span 2;grid-row:auto}}@media (max-width:560px){.galeria{grid-template-columns:1fr}.galeria .ancha{grid-column:auto;grid-row:auto}}
+.moviles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.moviles figure{margin:0;text-align:center;cursor:zoom-in}
+.moviles img{border-radius:28px;border:8px solid #0c1530;box-shadow:var(--sombra);aspect-ratio:9/19.5;object-fit:cover;object-position:top;width:100%}
+.moviles figcaption{font-size:.86rem;color:var(--suave);margin-top:10px}
+@media (max-width:760px){.moviles{grid-template-columns:1fr 1fr}}
+
+/* Niveles, seguridad, pasos */
+.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.nivel{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:24px;border-top:5px solid var(--acento)}
+.nivel:nth-child(2){border-top-color:var(--acento-3)}.nivel:nth-child(3){border-top-color:var(--acento-2)}
+.nivel small{font-weight:700;color:var(--suave);letter-spacing:.04em;text-transform:uppercase;font-size:.74rem}
+.nivel ul{margin:12px 0 0;padding-left:18px;color:var(--suave);font-size:.93rem}
+@media (max-width:860px){.niveles{grid-template-columns:1fr}}
+.garantias{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.garantia{display:flex;gap:14px;background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:20px}
+.garantia .ic{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acento) 12%,transparent);color:var(--tinta-acento)}
+.garantia .ic svg{width:20px;height:20px}
+.garantia p{margin:0;color:var(--suave);font-size:.92rem}
+@media (max-width:960px){.garantias{grid-template-columns:1fr 1fr}}@media (max-width:560px){.garantias{grid-template-columns:1fr}}
+.pasos{counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pasos div{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:22px;position:relative}
+.pasos div::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--acento-2);color:#fff;font-weight:800;margin-bottom:12px}
+.pasos p{margin:0;color:var(--suave);font-size:.93rem}
+@media (max-width:860px){.pasos{grid-template-columns:1fr}}
+.tec{display:flex;flex-wrap:wrap;gap:10px}
+.tec span{background:var(--card);border:1px solid var(--linea);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:600}
+
+/* Contacto */
+.contacto{margin-top:84px;border-radius:28px;padding:56px 44px;background:linear-gradient(135deg,#1f6f5c,#17594a 55%,#0f2f28);color:#fff;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.contacto::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,111,45,.5),transparent 70%)}
+.contacto h2{color:#fff}
+.contacto p{color:#dbe6ff;margin:0}
+.contacto .datos{display:grid;gap:10px;position:relative;z-index:1}
+.contacto .datos a{color:#fff;font-weight:700;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px}
+.contacto .datos a span{font-weight:500;color:#cfe0ff}
+@media (max-width:860px){.contacto{grid-template-columns:1fr;padding:38px 24px}}
+
+.novedades{border-left:3px solid var(--acento);padding-left:18px;display:grid;gap:8px}
+.novedades p{margin:0}
+footer{padding:48px 0 64px;color:var(--suave);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* Visor */
+.visor{position:fixed;inset:0;z-index:50;background:rgba(5,10,24,.9);display:grid;place-items:center;padding:24px}
+.visor img{max-height:88vh;width:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.visor p{color:#dfe7ff;text-align:center;margin:12px 0 0;font-size:.95rem}
+.visor button{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+.revela{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.revela.visto{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<div class="envoltura">
-<header>
-  <div class="marca"><span>Condoku</span><span class="sub" style="background:none;color:inherit;padding:0;margin:0" data-es>Administración de condominios</span><span class="sub" style="background:none;color:inherit;padding:0;margin:0" data-en>Condominium management</span></div>
-  <div class="idioma" role="group" aria-label="Idioma / Language">
-    <button type="button" data-l="es" aria-pressed="true">ES</button>
-    <button type="button" data-l="en" aria-pressed="false">EN</button>
-  </div>
-</header>
+<div class="barra"><div class="envoltura">
+  <a class="marca" href="#"><img src="assets/logo.svg" alt="" width="32" height="32">Condoku</a>
+  <nav class="nav">
+    <a href="#funciones"><span data-es>Funciones</span><span data-en>Features</span></a>
+    <a href="#perfiles"><span data-es>Perfiles</span><span data-en>Roles</span></a>
+    <a href="#capturas"><span data-es>Capturas</span><span data-en>Screenshots</span></a>
+    <a href="#garantias"><span data-es>Garantías</span><span data-en>Guarantees</span></a>
+    <a href="#contacto"><span data-es>Contacto</span><span data-en>Contact</span></a>
+  </nav>
+  <div class="acciones idioma"><button class="pill" data-lang="es" aria-pressed="true">ES</button><button class="pill" data-lang="en" aria-pressed="false">EN</button></div>
+</div></div>
 
-<section class="portada">
-  <h1 data-es>Cuotas, cobranza y cuentas claras, en un solo sistema.</h1><h1 data-en>Dues, collections and clear books, in one system.</h1>
-  <p class="lema" data-es>Cobranza, contabilidad de partida doble, portería con código QR y soporte técnico, pensado primero para el teléfono. Para Hispanoamérica, empezando por Venezuela — y listo para adaptarse a otros países sin inconvenientes.</p><p class="lema" data-en>Collections, real double-entry accounting, QR-code gate access and technical support, built phone-first. For Spanish-speaking Latin America, starting with Venezuela — and ready to adapt to other countries without issue.</p>
-  <div class="estado"><i></i><span data-es>En construcción activa · disponible para demostración guiada · Sistema propietario de Kusarive Solutions LLC</span><span data-en>Actively being built · available for guided demos · Proprietary system by Kusarive Solutions LLC</span></div>
-  <div><a class="descarga" href="presentacion/Condoku-presentacion.pdf" download><span data-es>Descargar la presentación</span><span data-en>Download the presentation</span> <small><span data-es>PDF · 18 diapositivas</span><span data-en>PDF · 18 slides · in Spanish</span></small></a></div>
+<header class="portada"><div class="envoltura">
+  <div>
+    <span class="etiqueta"><i></i><span data-es>En producción · demo pública con 8 perfiles</span><span data-en>Live · public demo with 8 roles</span></span>
+    <h1 data-es>Cuotas, cobranza y <em>cuentas claras</em>, en un solo sistema.</h1>
+    <h1 data-en>Dues, collections and <em>clear books</em>, in one system.</h1>
+    <p class="lema" data-es>Cobranza con comprobante, contabilidad de partida doble, dólares y bolívares en cada recibo, portería con código QR y soporte con tiempos comprometidos. Pensado primero para el teléfono, para Hispanoamérica, empezando por Venezuela.</p>
+    <p class="lema" data-en>Collections with payment proof, real double-entry accounting, dollars and bolívars on every receipt, QR-code gate access and support with committed response times. Built phone-first for Spanish-speaking Latin America, starting with Venezuela.</p>
+    <div class="botones">
+      <a class="btn btn-1" href="https://demo.condoku.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg><span data-es>Probar la demo en vivo</span><span data-en>Try the live demo</span></a>
+      <a class="btn btn-2" href="presentacion/Condoku-presentacion.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg><span data-es>Presentación</span><span data-en>Presentation</span> <small>PDF</small></a>
+    </div>
+    <p class="sello" data-es>Sistema propietario de Kusarive Solutions LLC · cada visitante de la demo recibe su propio condominio completo</p>
+    <p class="sello" data-en>Proprietary system by Kusarive Solutions LLC · every demo visitor gets their own complete condominium</p>
+  </div>
+  <div class="escena" aria-hidden="true">
+    <div class="portatil"><img src="capturas/admin-panel.jpg" alt="" width="1920" height="1200"></div>
+    <div class="telefono"><img src="capturas/movil/propietario-pase-qr.jpg" alt="" width="780" height="1688"></div>
+    <div class="aviso-flot af1"><div class="ic c3"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><div><b data-es>Pago confirmado</b><b data-en>Payment confirmed</b><span data-es>A-101 · aplicado al recibo más antiguo</span><span data-en>A-101 · applied to the oldest receipt</span></div></div>
+    <div class="aviso-flot af2"><div class="ic c1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg></div><div><b data-es>Visita validada</b><b data-en>Visitor validated</b><span data-es>Pase QR · portería</span><span data-en>QR pass · gate</span></div></div>
+    <div class="aviso-flot af3"><div class="ic c2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div><div><b data-es>Comunicado publicado</b><b data-en>Notice published</b><span data-es>Asamblea ordinaria</span><span data-en>Annual meeting</span></div></div>
+  </div>
+</div></header>
+
+<main class="envoltura">
   <div class="cifras">
-    <div class="cifra"><b>2.487</b><small data-es>pruebas automatizadas, sin fallos</small><small data-en>automated tests, zero failures</small></div>
-    <div class="cifra"><b>14</b><small data-es>épicas del roadmap construidas y auditadas</small><small data-en>roadmap epics built and audited</small></div>
-    <div class="cifra"><b>11</b><small data-es>roles, cada uno con lo suyo</small><small data-en>roles, each with their own screens</small></div>
+    <div class="cifra"><b>14</b><small data-es>módulos en un solo sistema</small><small data-en>modules in one system</small></div>
+    <div class="cifra"><b>11</b><small data-es>roles, cada uno con su pantalla</small><small data-en>roles, each with its own screens</small></div>
     <div class="cifra"><b>54</b><small data-es>permisos granulares</small><small data-en>granular permissions</small></div>
+    <div class="cifra"><b>2.597</b><small data-es>pruebas automatizadas, sin fallos</small><small data-en>automated tests, zero failures</small></div>
   </div>
-</section>
+  <p class="nota" data-es>Cifras del 5 de diciembre de 2026, leídas del repositorio del sistema. La demo pública muestra 8 de los 11 roles.</p><p class="nota" data-en>Figures as of December 5, 2026, read from the system repository. The public demo shows 8 of the 11 roles.</p>
 
-<div class="ancha"><img src="capturas/pagos.jpg" alt="Cobranza / Collections" width="1400" height="875"></div>
-<p class="nota" data-es>El administrador aprueba o anula un pago en segundos. Datos inventados.</p><p class="nota" data-en>The administrator approves or voids a payment in seconds. Made-up data; the interface is in Spanish.</p>
+  <section id="resuelve" class="revela">
+    <div class="cab"><p class="sobre" data-es>Lo que resuelve</p><p class="sobre" data-en>What it solves</p>
+      <h2 data-es>Propietarios que no saben cuánto deben y una junta que no puede revisar las cuentas.</h2><h2 data-en>Owners who don't know what they owe and a board that can't review the books.</h2></div>
+    <div class="problemas">
+      <div class="problema"><p class="n">01</p><h3 data-es>Cuentas que nadie entiende</h3><h3 data-en>Books nobody understands</h3><p data-es>Hojas de cálculo que solo entiende quien las hizo.</p><p data-en>Spreadsheets only their author understands.</p></div>
+      <div class="problema"><p class="n">02</p><h3 data-es>Dólares y bolívares mezclados</h3><h3 data-en>Dollars and bolívars mixed</h3><p data-es>Una tasa que cambia cada día y nadie anota.</p><p data-en>An exchange rate that changes daily and nobody records.</p></div>
+      <div class="problema"><p class="n">03</p><h3 data-es>Comprobantes perdidos</h3><h3 data-en>Lost payment proofs</h3><p data-es>Pagos que se pierden en un chat de mensajería.</p><p data-en>Payments lost in a chat thread.</p></div>
+      <div class="problema"><p class="n">04</p><h3 data-es>Portería en un cuaderno</h3><h3 data-en>A paper gate log</h3><p data-es>Nadie puede consultarlo desde su casa.</p><p data-en>Nobody can check it from home.</p></div>
+    </div>
+  </section>
 
-<h2 data-es>Qué resuelve</h2><h2 data-en>What it solves</h2>
-<div class="rejilla">
-  <div class="bloque"><h3 data-es>Cuentas que nadie entiende</h3><h3 data-en>Books nobody understands</h3>
-    <p data-es>Sin un libro contable de verdad, cuadrar un balance a mano es lento y fácil de equivocar.</p><p data-en>Without a real accounting ledger, balancing the books by hand is slow and error-prone.</p></div>
-  <div class="bloque"><h3 data-es>Dólares y bolívares mezclados</h3><h3 data-en>Dollars and local currency mixed together</h3>
-    <p data-es>Cada pago llega en una moneda distinta, a una tasa distinta del día, convertida a mano.</p><p data-en>Every payment arrives in a different currency, at a different day's rate, converted by hand.</p></div>
-  <div class="bloque"><h3 data-es>Comunicación dispersa</h3><h3 data-en>Scattered communication</h3>
-    <p data-es>Un aviso en WhatsApp, un recibo por correo, un comprobante que se pierde en el chat.</p><p data-en>A notice on WhatsApp, a receipt by email, a payment proof lost in the chat.</p></div>
-  <div class="bloque"><h3 data-es>Portería sin control</h3><h3 data-en>Uncontrolled gate access</h3>
-    <p data-es>Un cuaderno de visitas que nadie puede auditar ni consultar en tiempo real.</p><p data-en>A paper visitor logbook nobody can audit or check in real time.</p></div>
-</div>
+  <section id="funciones" class="revela">
+    <div class="cab"><p class="sobre" data-es>Qué hace</p><p class="sobre" data-en>What it does</p>
+      <h2 data-es>Cobranza, contabilidad, comunicación y portería, conectadas.</h2><h2 data-en>Collections, accounting, communication and gate access, connected.</h2>
+      <p data-es>Cada acción queda registrada, cada cifra se puede auditar y cada persona ve exactamente lo que le corresponde.</p><p data-en>Every action is recorded, every figure can be audited, and everyone sees exactly what concerns them.</p></div>
+    <div class="modulos">
+      <div class="modulo"><div class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3 data-es>Cobranza con comprobante</h3><h3 data-en>Collections with proof</h3><p data-es>El propietario sube su comprobante y el administrador lo aprueba con un clic. El pago se aplica solo a los recibos más antiguos y el saldo se actualiza al momento.</p><p data-en>Owners upload their payment proof and the administrator approves it in one click. The payment is applied to the oldest receipts and the balance updates instantly.</p></div>
+      <div class="modulo"><div class="ic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div><h3 data-es>Contabilidad de partida doble</h3><h3 data-en>Real double-entry accounting</h3><p data-es>Libro diario, mayor y balance de comprobación, con un asiento detrás de cada pago, gasto y recibo. Lo aprobado se corrige con un reverso, nunca editando.</p><p data-en>Journal, ledger and trial balance, with an entry behind every payment, expense and receipt. Posted entries are corrected with a reversal, never edited.</p></div>
+      <div class="modulo"><div class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></div><h3 data-es>Dólares y bolívares</h3><h3 data-en>Dollars and bolívars</h3><p data-es>La tasa del día queda guardada en cada movimiento: un recibo de hace meses sigue exacto, sin recalcular nada.</p><p data-en>The day's rate is stored with every transaction: a receipt from months ago stays exact without recalculation.</p></div>
+      <div class="modulo"><div class="ic c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 20h.01"/></svg></div><h3 data-es>Portería con código QR</h3><h3 data-en>QR-code gate access</h3><p data-es>El propietario crea el pase desde su teléfono y portería lo valida escaneando o con un código corto. Entrada, salida y foto del visitante quedan registradas.</p><p data-en>Owners create the pass from their phone and the gate validates it by scanning or with a short code. Entry, exit and the visitor's photo are recorded.</p></div>
+      <div class="modulo"><div class="ic c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3 data-es>Tickets y novedades</h3><h3 data-en>Tickets and logbook</h3><p data-es>Reclamos con categoría, prioridad, estado y evidencia en foto o PDF, y un libro de novedades por turno con aviso cuando la severidad es alta.</p><p data-en>Requests with category, priority, status and photo or PDF evidence, and a shift logbook that alerts on high severity.</p></div>
+      <div class="modulo"><div class="ic c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3 data-es>Documentos y comunicados</h3><h3 data-en>Documents and notices</h3><p data-es>Reglamento, actas, balances y avisos, cada uno visible solo para quien corresponde: administración, junta, propietarios o todos.</p><p data-en>Bylaws, minutes, statements and notices, each visible only to the right audience: management, board, owners or everyone.</p></div>
+      <div class="modulo"><div class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></div><h3 data-es>Torres, unidades y residentes</h3><h3 data-en>Towers, units and residents</h3><p data-es>Alícuota proporcional al área, propietarios e inquilinos al día, vehículos y mascotas por unidad, con buscador.</p><p data-en>Share proportional to area, owners and tenants up to date, vehicles and pets per unit, all searchable.</p></div>
+      <div class="modulo"><div class="ic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><h3 data-es>Una cartera, una cuenta</h3><h3 data-en>One portfolio, one account</h3><p data-es>Una administradora gestiona varios condominios desde un solo lugar y cambia de uno a otro sin cerrar sesión.</p><p data-en>A management company runs several condominiums from one place and switches between them without logging out.</p></div>
+      <div class="modulo"><div class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-es>Soporte con tiempos</h3><h3 data-en>Support with time commitments</h3><p data-es>Cuatro niveles de severidad, desde una hora de primera respuesta, con el reloj en pausa mientras se espera al cliente.</p><p data-en>Four severity levels, from a one-hour first response, with the clock paused while waiting on the customer.</p></div>
+    </div>
+  </section>
 
-<h2 data-es>Qué hace</h2><h2 data-en>What it does</h2>
-<div class="rejilla">
-  <div class="bloque"><h3 data-es>Cobranza con comprobante o en línea</h3><h3 data-en>Collections by proof or online</h3>
-    <p data-es>El propietario sube su comprobante, el administrador lo aprueba con un clic y el saldo se actualiza solo, aplicado primero a lo más antiguo (FIFO).</p><p data-en>The owner uploads their proof, the administrator approves it with one click, and the balance updates itself, applied first to the oldest debt (FIFO).</p></div>
-  <div class="bloque"><h3 data-es>Contabilidad de partida doble real</h3><h3 data-en>Real double-entry accounting</h3>
-    <p data-es>Libro diario, mayor y balance de comprobación, con un asiento detrás de cada movimiento — nunca una hoja de cálculo disfrazada.</p><p data-en>A journal, ledger and trial balance, with an entry behind every transaction — never a spreadsheet in disguise.</p></div>
-  <div class="bloque"><h3 data-es>Dólares y bolívares en cada recibo</h3><h3 data-en>Dollars and local currency on every receipt</h3>
-    <p data-es>La tasa del día queda guardada en el momento de cada movimiento, así que un recibo de hace meses sigue siendo exacto.</p><p data-en>The day's rate is stored at the moment of each transaction, so a receipt from months ago stays exact.</p></div>
-  <div class="bloque"><h3 data-es>Portería con código QR</h3><h3 data-en>QR-code gate access</h3>
-    <p data-es>Un pase de visita se valida escaneando el código o con un código corto de respaldo, con entrada y salida registradas.</p><p data-en>A visitor pass is validated by scanning a QR code or a short backup code, with entry and exit both logged.</p></div>
-  <div class="bloque"><h3 data-es>Reclamos y novedades con seguimiento</h3><h3 data-en>Tickets and logbook with follow-through</h3>
-    <p data-es>Tickets con categoría, prioridad y estado, y un libro de novedades para conserjería y vigilancia.</p><p data-en>Tickets with category, priority and status, plus a shift logbook for front-desk and security staff.</p></div>
-  <div class="bloque"><h3 data-es>Documentos y comunicados con visibilidad jerárquica</h3><h3 data-en>Documents and notices with tiered visibility</h3>
-    <p data-es>Reglamento, actas y balances, cada uno visible solo para administración, junta, propietarios o todos — nunca un documento de la junta por error.</p><p data-en>Bylaws, minutes and statements, each visible only to administration, the board, owners or everyone — never a board document by mistake.</p></div>
-  <div class="bloque"><h3 data-es>Una cartera de condominios, una cuenta</h3><h3 data-en>One account for a whole portfolio</h3>
-    <p data-es>Una administradora gestiona varios condominios desde un solo lugar y cambia entre ellos sin cerrar sesión.</p><p data-en>A management company runs several condominiums from one place and switches between them without logging out.</p></div>
-  <div class="bloque"><h3 data-es>Soporte con compromiso de tiempo</h3><h3 data-en>Support with time commitments</h3>
-    <p data-es>Cuatro niveles de severidad, desde una hora de primera respuesta hasta 24 horas, con el reloj pausado al esperar al cliente.</p><p data-en>Four severity levels, from a one-hour first response to 24 hours, with the clock paused while waiting on the customer.</p></div>
-  <div class="bloque"><h3 data-es>Un rol para cada persona</h3><h3 data-en>One role per person</h3>
-    <p data-es>Administrador, contador, junta, propietario, inquilino, conserje, vigilante: cada uno ve solo lo suyo.</p><p data-en>Administrator, accountant, board member, owner, tenant, front-desk staff, security guard: everyone sees only their own.</p></div>
-</div>
+  <section id="cobranza" class="revela">
+    <div class="cab"><p class="sobre" data-es>Así funciona la cobranza</p><p class="sobre" data-en>How collections work</p>
+      <h2 data-es>Del recibo al balance, sin hojas de cálculo.</h2><h2 data-en>From receipt to trial balance, without spreadsheets.</h2></div>
+    <div class="flujo-cobro">
+      <div class="paso"><b>1</b><h3><span data-es>Se emite el recibo</span><span data-en>Receipt issued</span></h3><p data-es>Cuota por alícuota, en dólares y bolívares con la tasa del día.</p><p data-en>Dues by share, in dollars and bolívars at the day's rate.</p></div>
+      <div class="paso"><b>2</b><h3><span data-es>El propietario paga</span><span data-en>The owner pays</span></h3><p data-es>Sube su comprobante desde el teléfono.</p><p data-en>Uploads the payment proof from their phone.</p></div>
+      <div class="paso"><b>3</b><h3><span data-es>Administración aprueba</span><span data-en>Management approves</span></h3><p data-es>Con un clic, o lo anula con su motivo.</p><p data-en>In one click, or voids it with a reason.</p></div>
+      <div class="paso"><b>4</b><h3><span data-es>Se contabiliza solo</span><span data-en>Posted automatically</span></h3><p data-es>Se aplica a lo más antiguo y genera su asiento.</p><p data-en>Applied to the oldest debt, with its journal entry.</p></div>
+      <div class="paso"><b>5</b><h3><span data-es>Todos al día</span><span data-en>Everyone up to date</span></h3><p data-es>Estado de cuenta, morosidad y balance actualizados.</p><p data-en>Statement, aging report and balance updated.</p></div>
+    </div>
+  </section>
 
-<h2 data-es>Capturas</h2><h2 data-en>Screenshots</h2>
-<div class="pila">
-  <div class="par">
-    <figure><img src="capturas/pagos.jpg" alt="Cobranza" loading="lazy" width="1400" height="875"><figcaption data-es>El administrador aprueba o anula un pago en segundos.</figcaption><figcaption data-en>The administrator approves or voids a payment in seconds.</figcaption></figure>
-    <figure><img src="capturas/estado_cuenta.jpg" alt="Estado de cuenta" loading="lazy" width="1400" height="875"><figcaption data-es>El propietario ve sus recibos, pagos y saldo, sin pedirle nada a nadie.</figcaption><figcaption data-en>The owner sees their invoices, payments and balance, without asking anyone.</figcaption></figure>
+  <section id="perfiles" class="revela">
+    <div class="cab"><p class="sobre" data-es>Un rol para cada persona</p><p class="sobre" data-en>One role per person</p>
+      <h2 data-es>Cada quien ve exactamente lo que le corresponde.</h2><h2 data-en>Everyone sees exactly what concerns them.</h2>
+      <p data-es>Elige un perfil y entra a la demo pública con un clic: recibes tu propio condominio completo y puedes cambiar de rol cuando quieras.</p><p data-en>Pick a role and enter the public demo in one click: you get your own complete condominium and can switch roles any time.</p></div>
+    <div class="roles">
+      <div class="pestanas" role="tablist" aria-label="Perfiles">
+        <button role="tab" aria-selected="true" aria-controls="r-administrador" id="t-administrador"><span data-es>Administrador</span><span data-en>Administrator</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-propietario" id="t-propietario"><span data-es>Propietario</span><span data-en>Owner</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-vigilante" id="t-vigilante"><span data-es>Vigilante</span><span data-en>Security guard</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-contador" id="t-contador"><span data-es>Contador</span><span data-en>Accountant</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-junta" id="t-junta"><span data-es>Junta</span><span data-en>Board</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-inquilino" id="t-inquilino"><span data-es>Inquilino</span><span data-en>Tenant</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-conserje" id="t-conserje"><span data-es>Conserje</span><span data-en>Front desk</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-administradora" id="t-administradora"><span data-es>Administradora</span><span data-en>Management co.</span></button>
+      </div>
+      <!--ROLES-->
+      <div class="rol" role="tabpanel" id="r-administrador" aria-labelledby="t-administrador">
+        <div class="pantallas"><img class="esc" src="capturas/admin-panel.jpg" alt="Administrador" loading="lazy" width="1440" height="900"><img class="mov" src="capturas/movil/admin-panel.jpg" alt="" loading="lazy" width="780" height="1688"></div>
+        <div><h3 data-es>Administrador</h3><h3 data-en>Administrator</h3><p class="desc" data-es>Lleva el condominio entero: cobranza, contabilidad, residentes y comunicación.</p><p class="desc" data-en>Runs the whole condominium: collections, accounting, residents and communication.</p>
+          <ul data-es><li>Recaudado del mes, morosidad y tickets abiertos de un vistazo</li><li>Aprueba o anula pagos con un clic</li><li>Unidades con personas, vehículos y mascotas</li><li>Usuarios, roles y comunicados</li></ul><ul data-en><li>Monthly collections, overdue balance and open tickets at a glance</li><li>Approve or void payments in one click</li><li>Units with people, vehicles and pets</li><li>Users, roles and notices</li></ul>
+          <a class="btn btn-1" href="https://demo.condoku.com/demo/administrador" target="_blank" rel="noopener"><span data-es>Entrar como administrador</span><span data-en>Sign in as administrator</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-propietario" aria-labelledby="t-propietario" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/propietario-estado-cuenta.jpg" alt="Propietario" loading="lazy" width="1440" height="900"><img class="mov" src="capturas/movil/propietario-pase-qr.jpg" alt="" loading="lazy" width="780" height="1688"></div>
+        <div><h3 data-es>Propietario</h3><h3 data-en>Owner</h3><p class="desc" data-es>Su estado de cuenta, sus pagos y sus visitas, desde el teléfono.</p><p class="desc" data-en>Their statement, payments and visitors, from their phone.</p>
+          <ul data-es><li>Saldo pendiente y pagos de su unidad</li><li>Registra un pago con su comprobante</li><li>Crea pases de visita con código QR</li><li>Reporta problemas y los sigue hasta resueltos</li></ul><ul data-en><li>Outstanding balance and payments for their unit</li><li>Records a payment with its proof</li><li>Creates visitor passes with a QR code</li><li>Reports issues and follows them to resolution</li></ul>
+          <a class="btn btn-1" href="https://demo.condoku.com/demo/propietario" target="_blank" rel="noopener"><span data-es>Entrar como propietario</span><span data-en>Sign in as owner</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-vigilante" aria-labelledby="t-vigilante" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/vigilante-bitacora.jpg" alt="Vigilante" loading="lazy" width="1440" height="900"><img class="mov" src="capturas/movil/vigilante-porteria.jpg" alt="" loading="lazy" width="780" height="1688"></div>
+        <div><h3 data-es>Vigilante</h3><h3 data-en>Security guard</h3><p class="desc" data-es>La portería, con registro de cada entrada y salida.</p><p class="desc" data-en>The gate, with every entry and exit on record.</p>
+          <ul data-es><li>Valida pases escaneando el QR o con un código corto</li><li>Ve quién está dentro ahora</li><li>Registra visitantes sin aviso y pide aprobación al residente</li><li>Bitácora de accesos permitidos y denegados</li></ul><ul data-en><li>Validates passes by scanning the QR or with a short code</li><li>Sees who is on site right now</li><li>Logs walk-in visitors and asks the resident for approval</li><li>Log of allowed and denied entries</li></ul>
+          <a class="btn btn-1" href="https://demo.condoku.com/demo/vigilante" target="_blank" rel="noopener"><span data-es>Entrar como vigilante</span><span data-en>Sign in as security guard</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-contador" aria-labelledby="t-contador" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/contador-balance.jpg" alt="Contador" loading="lazy" width="1440" height="900"></div>
+        <div><h3 data-es>Contador</h3><h3 data-en>Accountant</h3><p class="desc" data-es>La contabilidad de partida doble del condominio.</p><p class="desc" data-en>The condominium&#x27;s double-entry accounting.</p>
+          <ul data-es><li>Libro diario, mayor y balance de comprobación</li><li>Asientos con su reverso, nunca editados</li><li>Pagos confirmados, pendientes y anulados</li><li>Gastos en borrador que se aprueban antes de afectar a nadie</li></ul><ul data-en><li>Journal, ledger and trial balance</li><li>Entries with their reversal, never edited</li><li>Confirmed, pending and voided payments</li><li>Draft expenses approved before they affect anyone</li></ul>
+          <a class="btn btn-1" href="https://demo.condoku.com/demo/contador" target="_blank" rel="noopener"><span data-es>Entrar como contador</span><span data-en>Sign in as accountant</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-junta" aria-labelledby="t-junta" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/junta-documentos.jpg" alt="Junta" loading="lazy" width="1440" height="900"><img class="mov" src="capturas/movil/junta-comunicados.jpg" alt="" loading="lazy" width="780" height="1688"></div>
+        <div><h3 data-es>Junta</h3><h3 data-en>Board</h3><p class="desc" data-es>Revisa las cuentas y lo que pasa en el condominio, sin editar.</p><p class="desc" data-en>Reviews the books and what happens in the condominium, read-only.</p>
+          <ul data-es><li>Panel con unidades, comunicados y novedades recientes</li><li>Documentos de la junta que nadie más ve</li><li>Comunicados y actas de asamblea</li><li>Consulta de cuentas sin poder modificarlas</li></ul><ul data-en><li>Dashboard with units, recent notices and logbook</li><li>Board documents nobody else can see</li><li>Notices and meeting minutes</li><li>Read-only access to the books</li></ul>
+          <a class="btn btn-1" href="https://demo.condoku.com/demo/junta" target="_blank" rel="noopener"><span data-es>Entrar como junta</span><span data-en>Sign in as board</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-inquilino" aria-labelledby="t-inquilino" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/inquilino-tickets.jpg" alt="Inquilino" loading="lazy" width="1440" height="900"><img class="mov" src="capturas/movil/inquilino-pases.jpg" alt="" loading="lazy" width="780" height="1688"></div>
+        <div><h3 data-es>Inquilino</h3><h3 data-en>Tenant</h3><p class="desc" data-es>Mientras dura el alquiler, es quien ve el estado de cuenta y paga.</p><p class="desc" data-en>For the length of the lease, they see the statement and pay.</p>
+          <ul data-es><li>Estado de cuenta de su unidad</li><li>Tickets con su estado, incluso reabiertos</li><li>Pases de visita</li><li>Comunicados del condominio</li></ul><ul data-en><li>Their unit&#x27;s statement</li><li>Tickets with their status, reopened ones included</li><li>Visitor passes</li><li>Condominium notices</li></ul>
+          <a class="btn btn-1" href="https://demo.condoku.com/demo/inquilino" target="_blank" rel="noopener"><span data-es>Entrar como inquilino</span><span data-en>Sign in as tenant</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-conserje" aria-labelledby="t-conserje" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/conserje-porteria.jpg" alt="Conserje" loading="lazy" width="1440" height="900"></div>
+        <div><h3 data-es>Conserje</h3><h3 data-en>Front desk</h3><p class="desc" data-es>El libro de novedades de su turno y la portería.</p><p class="desc" data-en>Their shift logbook and the gate.</p>
+          <ul data-es><li>Registra novedades con categoría y severidad</li><li>Adjunta foto o PDF como evidencia</li><li>Atiende la portería</li><li>Sigue los tickets del condominio</li></ul><ul data-en><li>Logs events with category and severity</li><li>Attaches a photo or PDF as evidence</li><li>Handles the gate</li><li>Follows the condominium&#x27;s tickets</li></ul>
+          <a class="btn btn-1" href="https://demo.condoku.com/demo/conserje" target="_blank" rel="noopener"><span data-es>Entrar como conserje</span><span data-en>Sign in as front desk</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-administradora" aria-labelledby="t-administradora" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/administradora-panel.jpg" alt="Administradora" loading="lazy" width="1440" height="900"></div>
+        <div><h3 data-es>Administradora</h3><h3 data-en>Management company</h3><p class="desc" data-es>Varios condominios desde una sola cuenta.</p><p class="desc" data-en>Several condominiums from a single account.</p>
+          <ul data-es><li>Elige en qué condominio trabajar sin cerrar sesión</li><li>Panel de toda su cartera</li><li>Da de alta a su equipo en cada condominio</li><li>Segunda clave para los roles con dinero</li></ul><ul data-en><li>Picks which condominium to work in without logging out</li><li>Dashboard for the whole portfolio</li><li>Adds their team to each condominium</li><li>Second code for roles that handle money</li></ul>
+          <a class="btn btn-1" href="https://demo.condoku.com/demo/administradora" target="_blank" rel="noopener"><span data-es>Entrar como administradora</span><span data-en>Sign in as management company</span></a>
+        </div>
+      </div>
+      <!--/ROLES-->
+    </div>
+  </section>
+
+  <section id="capturas" class="revela">
+    <div class="cab"><p class="sobre" data-es>Capturas reales</p><p class="sobre" data-en>Real screenshots</p>
+      <h2 data-es>Así se ve por dentro.</h2><h2 data-en>What it looks like inside.</h2>
+      <p data-es>Tomadas de la demo pública, con un condominio de ejemplo y datos inventados. Toca una para ampliarla.</p><p data-en>Taken from the public demo, with a sample condominium and made-up data. Tap one to enlarge it. The interface is in Spanish.</p></div>
+    <div class="galeria">
+      <!--GALERIA-->
+      <figure class="ancha">
+        <img src="capturas/admin-morosidad.jpg" alt="Morosidad por antigüedad: quién debe y desde cuándo." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Morosidad por antigüedad: quién debe y desde cuándo.</figcaption><figcaption data-en>Aging report: who owes and since when.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/admin-tickets.jpg" alt="Tickets con categoría, prioridad y estado." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Tickets con categoría, prioridad y estado.</figcaption><figcaption data-en>Tickets with category, priority and status.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/admin-ficha-unidad.jpg" alt="Ficha de unidad: personas, vehículos y mascotas." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Ficha de unidad: personas, vehículos y mascotas.</figcaption><figcaption data-en>Unit record: people, vehicles and pets.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/contador-asientos.jpg" alt="Asientos contables, con el reverso que corrige un error." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Asientos contables, con el reverso que corrige un error.</figcaption><figcaption data-en>Journal entries, with the reversal that corrects a mistake.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/propietario-ticket.jpg" alt="Un ticket resuelto, con comentarios y valoración." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Un ticket resuelto, con comentarios y valoración.</figcaption><figcaption data-en>A resolved ticket, with comments and rating.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/junta-comunicados.jpg" alt="Comunicados con su público: todos los residentes o solo propietarios." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Comunicados con su público: todos los residentes o solo propietarios.</figcaption><figcaption data-en>Notices with their audience: all residents or owners only.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/admin-novedades.jpg" alt="Libro de novedades por turno, con severidad." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Libro de novedades por turno, con severidad.</figcaption><figcaption data-en>Shift logbook, with severity.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/administradora-contexto.jpg" alt="Una administradora elige en qué condominio trabajar." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Una administradora elige en qué condominio trabajar.</figcaption><figcaption data-en>A management company picks which condominium to work in.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/admin-usuarios.jpg" alt="Usuarios del condominio, cada uno con su rol." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Usuarios del condominio, cada uno con su rol.</figcaption><figcaption data-en>Condominium users, each with their role.</figcaption>
+      </figure>
+      <!--/GALERIA-->
+    </div>
+    <div class="moviles">
+      <!--MOVILES-->
+      <figure>
+        <img src="capturas/movil/propietario-estado-cuenta.jpg" alt="El propietario ve su saldo pendiente y cada pago de su unidad, con su estado." loading="lazy" width="780" height="1688">
+        <figcaption data-es>El propietario ve su saldo pendiente y cada pago de su unidad, con su estado.</figcaption><figcaption data-en>Owners see their outstanding balance and every payment for their unit, with its status.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/movil/propietario-pase-qr.jpg" alt="Un pase de visita vigente, con su código QR y un código corto de respaldo." loading="lazy" width="780" height="1688">
+        <figcaption data-es>Un pase de visita vigente, con su código QR y un código corto de respaldo.</figcaption><figcaption data-en>An active visitor pass, with its QR code and a short backup code.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/movil/propietario-ticket.jpg" alt="Un ticket resuelto, con los comentarios de administración y la opción de reabrirlo." loading="lazy" width="780" height="1688">
+        <figcaption data-es>Un ticket resuelto, con los comentarios de administración y la opción de reabrirlo.</figcaption><figcaption data-en>A resolved ticket, with management&#x27;s comments and the option to reopen it.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/movil/vigilante-porteria.jpg" alt="La portería en el teléfono del vigilante: escanear, validar y ver quién está dentro." loading="lazy" width="780" height="1688">
+        <figcaption data-es>La portería en el teléfono del vigilante: escanear, validar y ver quién está dentro.</figcaption><figcaption data-en>The gate on the guard&#x27;s phone: scan, validate and see who is on site.</figcaption>
+      </figure>
+      <!--/MOVILES-->
+    </div>
+  </section>
+
+  <section id="garantias" class="revela">
+    <div class="cab"><p class="sobre" data-es>Garantías técnicas</p><p class="sobre" data-en>Technical guarantees</p>
+      <h2 data-es>Cuentas que se pueden auditar, datos que no se mezclan.</h2><h2 data-en>Books that can be audited, data that never mixes.</h2></div>
+    <div class="garantias">
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><div><h3 data-es>Aislamiento multicondominio</h3><h3 data-en>Multi-condominium isolation</h3><p data-es>Una administradora gestiona varios condominios, pero los datos de uno nunca se mezclan con los de otro.</p><p data-en>A management company runs several condominiums, but one's data never mixes with another's.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><h3 data-es>Doble autenticación</h3><h3 data-en>Two-factor access</h3><p data-es>Quien maneja dinero o varios condominios necesita una segunda clave de un solo uso.</p><p data-en>Anyone handling money or several condominiums needs a one-time second code.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></div><div><h3 data-es>Bitácora que nadie borra</h3><h3 data-en>A log nobody can erase</h3><p data-es>Cada acción importante queda en una tabla de solo inserción: ni un administrador puede editarla.</p><p data-en>Every important action lands in an insert-only table: not even an administrator can edit it.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div><div><h3 data-es>Contabilidad que no se reescribe</h3><h3 data-en>Books that are never rewritten</h3><p data-es>Un asiento contabilizado se corrige con un reverso, nunca editando el original.</p><p data-en>A posted entry is corrected with a reversing entry, never by editing the original.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1M18 8l2 2 3-3"/></svg></div><div><h3 data-es>Permisos granulares</h3><h3 data-en>Granular permissions</h3><p data-es>54 permisos independientes, 40 de ellos ajustables por rol: cada pantalla exige el suyo.</p><p data-en>54 independent permissions, 40 of them adjustable per role: every screen requires its own.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h3 data-es>Calidad verificada</h3><h3 data-en>Verified quality</h3><p data-es>2.597 pruebas automatizadas verifican aislamiento, permisos y cálculos contables antes de cada cambio.</p><p data-en>2,597 automated tests verify isolation, permissions and accounting calculations before every change.</p></div></div>
+    </div>
+  </section>
+
+  <section id="tecnologia" class="revela">
+    <div class="cab"><p class="sobre" data-es>Construido con</p><p class="sobre" data-en>Built with</p>
+      <h2 data-es>Pensado primero para el teléfono.</h2><h2 data-en>Built phone-first.</h2></div>
+    <div class="tec"><span>PHP</span><span>SQL</span><span>HTML5 y CSS</span><span data-es>HTTPS en todo el sistema</span><span data-en>HTTPS everywhere</span><span data-es>Doble autenticación de un solo uso</span><span data-en>One-time-code two-factor</span><span data-es>Multicondominio con datos aislados</span><span data-en>Multi-condominium with isolated data</span></div>
+  </section>
+
+  <div class="contacto revela" id="contacto">
+    <div><h2 data-es>¿Listo para ponerle orden a las cuentas de tu condominio?</h2><h2 data-en>Ready to put your condominium's books in order?</h2>
+      <p data-es>Entra a la demo pública ahora mismo, o escríbenos y te mostramos el sistema con un condominio armado para tu caso.</p><p data-en>Open the public demo right now, or write to us and we'll show you the system with a condominium set up for your case.</p></div>
+    <div class="datos">
+      <a href="https://demo.condoku.com" target="_blank" rel="noopener"><span data-es>Demo pública</span><span data-en>Public demo</span> demo.condoku.com</a>
+      <a href="https://condoku.com" target="_blank" rel="noopener"><span>Web</span> condoku.com</a>
+      <!--CORREO-->
+      <a href="mailto:info@condoku.com"><span data-es>Correo</span><span data-en>Email</span> info@condoku.com</a>
+      <!--/CORREO-->
+      <a href="presentacion/Condoku-presentacion.pdf" download><span data-es>Presentación</span><span data-en>Presentation</span> PDF</a>
+    </div>
   </div>
-  <div class="par">
-    <figure><img src="capturas/balance.jpg" alt="Balance de comprobación" loading="lazy" width="1400" height="875"><figcaption data-es>Balance de comprobación: el saldo de cada cuenta, listo para revisar.</figcaption><figcaption data-en>Trial balance: every account's balance, ready to review.</figcaption></figure>
-    <figure><img src="capturas/morosidad.jpg" alt="Morosidad por antigüedad" loading="lazy" width="1400" height="875"><figcaption data-es>Morosidad por antigüedad: quién debe, y desde cuándo, de un vistazo.</figcaption><figcaption data-en>Aging report: who owes, and since when, at a glance.</figcaption></figure>
-  </div>
-  <div class="par">
-    <figure><img src="capturas/tasas.jpg" alt="Tasa de cambio" loading="lazy" width="1400" height="875"><figcaption data-es>La misma tasa se usa en toda la plataforma, para todos los condominios.</figcaption><figcaption data-en>The same rate is used across the whole platform, for every condominium.</figcaption></figure>
-    <figure><img src="capturas/porteria.jpg" alt="Portería" loading="lazy" width="1400" height="875"><figcaption data-es>El vigilante valida la visita y ve quién está dentro ahora, en tiempo real.</figcaption><figcaption data-en>The guard validates the visit and sees who is on site right now, in real time.</figcaption></figure>
-  </div>
-  <div class="par">
-    <figure><img src="capturas/pases.jpg" alt="Pases de visita" loading="lazy" width="1400" height="875"><figcaption data-es>El propietario crea y consulta sus pases de visita desde el teléfono.</figcaption><figcaption data-en>The owner creates and checks their visitor passes from their phone.</figcaption></figure>
-    <figure><img src="capturas/tickets.jpg" alt="Tickets" loading="lazy" width="1400" height="875"><figcaption data-es>Tickets con categoría, prioridad y estado — nunca un reclamo en el aire.</figcaption><figcaption data-en>Tickets with category, priority and status — never an issue left hanging.</figcaption></figure>
-  </div>
-  <div class="par">
-    <figure><img src="capturas/novedades.jpg" alt="Libro de novedades" loading="lazy" width="1400" height="875"><figcaption data-es>Libro de novedades: lo que pasó en cada turno, consultable por la junta.</figcaption><figcaption data-en>Shift logbook: what happened on each shift, visible to the board.</figcaption></figure>
-    <figure><img src="capturas/unidades.jpg" alt="Unidades" loading="lazy" width="1400" height="875"><figcaption data-es>Cada unidad con su torre, su tipo, su área y su alícuota.</figcaption><figcaption data-en>Every unit with its tower, type, area and share.</figcaption></figure>
-  </div>
-  <div class="par">
-    <figure><img src="capturas/directorio.jpg" alt="Directorio" loading="lazy" width="1400" height="875"><figcaption data-es>Propietarios e inquilinos vigentes, por unidad, de un vistazo.</figcaption><figcaption data-en>Current owners and tenants, by unit, at a glance.</figcaption></figure>
-    <figure><img src="capturas/usuarios.jpg" alt="Usuarios de la administradora" loading="lazy" width="1400" height="875"><figcaption data-es>Cuentas de acceso de todo el equipo de la administradora.</figcaption><figcaption data-en>Access accounts for the whole management company team.</figcaption></figure>
-  </div>
-  <div class="par">
-    <figure><img src="capturas/documentos.jpg" alt="Documentos" loading="lazy" width="1400" height="875"><figcaption data-es>Reglamento, actas y balances, cada uno con su visibilidad.</figcaption><figcaption data-en>Bylaws, minutes and statements, each with its own visibility.</figcaption></figure>
-    <figure><img src="capturas/comunicados.jpg" alt="Comunicados" loading="lazy" width="1400" height="875"><figcaption data-es>Avisos del condominio, con la misma visibilidad jerárquica que los documentos.</figcaption><figcaption data-en>Condominium notices, with the same tiered visibility as documents.</figcaption></figure>
-  </div>
-</div>
-<p class="nota" data-es>Ensayo con condominios, torres, unidades y residentes inventados.</p><p class="nota" data-en>Test environment with made-up condominiums, towers, units and residents; the interface is in Spanish.</p>
 
-<h2 data-es>Cada persona, con lo que su trabajo necesita</h2><h2 data-en>Each person, with what their job needs</h2>
-<table>
-  <tr><td data-es>Administrador</td><td data-en>Administrator</td><td><span data-es>Condominio, cobranza, contabilidad, usuarios y comunicados.</span><span data-en>Condominium, collections, accounting, users and notices.</span></td></tr>
-  <tr><td data-es>Contador</td><td data-en>Accountant</td><td><span data-es>Libro diario, mayor, balance de comprobación y gastos.</span><span data-en>Journal, ledger, trial balance and expenses.</span></td></tr>
-  <tr><td data-es>Junta</td><td data-en>Board member</td><td><span data-es>Consulta las cuentas y las novedades de su condominio, sin editar.</span><span data-en>Reviews their condominium's books and logbook, read-only.</span></td></tr>
-  <tr><td data-es>Administradora (cartera)</td><td data-en>Management company</td><td><span data-es>Gestiona varios condominios desde una sola cuenta.</span><span data-en>Runs several condominiums from one account.</span></td></tr>
-  <tr><td data-es>Superadministrador</td><td data-en>Platform superadmin</td><td><span data-es>Tasas de cambio y configuración general.</span><span data-en>Exchange rates and overall settings.</span></td></tr>
-  <tr><td data-es>Soporte de la plataforma</td><td data-en>Platform support</td><td><span data-es>Atiende los casos de todos los clientes desde una bandeja centralizada.</span><span data-en>Handles every customer's cases from one centralized queue.</span></td></tr>
-  <tr><td data-es>Propietario</td><td data-en>Owner</td><td><span data-es>Su estado de cuenta, sus pagos y sus pases de visita.</span><span data-en>Their account statement, payments and visitor passes.</span></td></tr>
-  <tr><td data-es>Inquilino</td><td data-en>Tenant</td><td><span data-es>El estado de cuenta de su unidad mientras dure el alquiler.</span><span data-en>Their unit's statement for the duration of the lease.</span></td></tr>
-  <tr><td data-es>Conserje</td><td data-en>Front-desk staff</td><td><span data-es>El libro de novedades de su turno.</span><span data-en>Their shift's logbook.</span></td></tr>
-  <tr><td data-es>Vigilante</td><td data-en>Security guard</td><td><span data-es>Valida pases de visita y ve quién está dentro ahora.</span><span data-en>Validates visitor passes and sees who is on site right now.</span></td></tr>
-</table>
-<p class="nota" data-es>Cada persona entra con su propia cuenta y ve solo los datos de su condominio.</p><p class="nota" data-en>Everyone signs in with their own account and sees only their own condominium's data.</p>
+  <section id="novedades" class="revela">
+    <div class="cab"><p class="sobre" data-es>Novedades</p><p class="sobre" data-en>What's new</p></div>
+    <div class="novedades">
+      <!--NOVEDADES-->
+      <p><b><span data-es>5-dic-2026</span><span data-en>Dec 5, 2026</span></b> · <span data-es>Demo pública con un clic por rol, sin contraseña: cada visitante recibe su propio condominio completo, con todos los estados de cada módulo.</span><span data-en>One-click public demo per role, no password: every visitor gets their own complete condominium, with every state of every module.</span></p>
+      <p><b><span data-es>5-nov-2026</span><span data-en>Nov 5, 2026</span></b> · <span data-es>Evidencia en foto o PDF en tickets y novedades, foto del visitante en portería, mascotas por unidad y buscador en unidades, directorio y tickets.</span><span data-en>Photo or PDF evidence on tickets and logbook entries, visitor photo at the gate, pets per unit and search across units, directory and tickets.</span></p>
+      <p><b><span data-es>2-nov-2026</span><span data-en>Nov 2, 2026</span></b> · <span data-es>En producción.</span><span data-en>Live in production.</span></p>
+      <p><b><span data-es>30-oct-2026</span><span data-en>Oct 30, 2026</span></b> · <span data-es>Documentos y comunicados con visibilidad jerárquica por rol.</span><span data-en>Documents and notices with tiered visibility by role.</span></p>
+      <p><b><span data-es>29-oct-2026</span><span data-en>Oct 29, 2026</span></b> · <span data-es>Publicación de la vitrina, con su presentación en PDF.</span><span data-en>Showcase published, with its PDF presentation.</span></p>
+      <p><a href="CHANGELOG.md">CHANGELOG.md</a></p>
+      <!--/NOVEDADES-->
+    </div>
+  </section>
+</main>
 
-<h2 data-es>Garantías técnicas</h2><h2 data-en>Technical guarantees</h2>
-<table>
-  <tr><td data-es>Aislamiento multi-condominio</td><td data-en>Multi-condominium isolation</td><td><span data-es>Una administradora gestiona varios condominios, pero los datos de uno nunca se mezclan con los de otro.</span><span data-en>A management company handles several condominiums, but one's data never mixes with another's.</span></td></tr>
-  <tr><td data-es>Doble autenticación</td><td data-en>Two-factor access</td><td><span data-es>Quien administra dinero o varios condominios necesita una segunda clave de un solo uso, además de su contraseña.</span><span data-en>Anyone handling money or several condominiums needs a one-time second code, on top of their password.</span></td></tr>
-  <tr><td data-es>Bitácora que nadie puede borrar</td><td data-en>A log nobody can erase</td><td><span data-es>Cada acción importante queda en una tabla de solo inserción: ni un administrador puede editarla después.</span><span data-en>Every important action lands in an insert-only table: not even an administrator can edit it afterwards.</span></td></tr>
-  <tr><td data-es>Contabilidad que no se reescribe</td><td data-en>Accounting that is never rewritten</td><td><span data-es>Un asiento ya contabilizado se corrige con un asiento de reverso, nunca editando el original.</span><span data-en>A posted entry is corrected with a reversing entry, never by editing the original.</span></td></tr>
-  <tr><td data-es>Permisos granulares</td><td data-en>Granular permissions</td><td><span data-es>54 permisos independientes: cada pantalla exige el suyo, no un simple «administrador ve todo».</span><span data-en>54 independent permissions: every screen requires its own, not a blanket "administrator sees everything."</span></td></tr>
-  <tr><td data-es>Calidad</td><td data-en>Quality</td><td><span data-es>2.487 pruebas automatizadas verifican el aislamiento, los permisos y los cálculos contables antes de cada cambio.</span><span data-en>2,487 automated tests verify isolation, permissions and accounting calculations before every change.</span></td></tr>
-</table>
+<footer class="envoltura"><span>© 2026 Kusarive Solutions LLC</span><span data-es>Sistema propietario. Este repositorio es una vitrina: no contiene el código del sistema.</span><span data-en>Proprietary system. This repository is a showcase: it does not contain the system's source code.</span></footer>
 
-<h2 data-es>Construido con</h2><h2 data-en>Built with</h2>
-<table>
-  <tr><td>PHP</td><td><span data-es>Lógica: cobranza, contabilidad, portería, permisos y aislamiento multi-condominio, y las pantallas, pensadas primero para el teléfono.</span><span data-en>Logic: collections, accounting, gate access, permissions and multi-condominium isolation, plus the phone-first screens.</span></td></tr>
-  <tr><td>SQL</td><td><span data-es>Almacenamiento multi-condominio.</span><span data-en>Multi-condominium storage.</span></td></tr>
-</table>
-
-<h2 data-es>¿Listo para ponerle orden a las cuentas de su condominio?</h2><h2 data-en>Ready to put your condominium's books in order?</h2>
-<div class="cta">
-  <h3 data-es>Le mostramos el sistema en vivo</h3><h3 data-en>We'll show you the system live</h3>
-  <p data-es>Con un condominio de prueba armado para su caso: cuántos condominios administra y qué le pesa más hoy.</p><p data-en>With a test condominium set up for your case: how many condominiums you manage and what weighs on you most today.</p>
-  <div class="contacto" style="border:0;padding:0;background:none">
-    <div><strong>Kusarive Solutions LLC</strong></div>
-    <a href="https://condoku.com">condoku.com</a>
-    <a href="mailto:info@condoku.com">info@condoku.com</a>
-    <a href="presentacion/Condoku-presentacion.pdf" download><span data-es>Presentación en PDF</span><span data-en>Presentation (PDF)</span></a>
-  </div>
-</div>
-
-<h2 data-es>Novedades</h2><h2 data-en>What's new</h2>
-<ul class="novedades"><li><b data-es>30-oct-2026</b><b data-en>30-Oct-2026</b> <span data-es>Documentos y comunicados con visibilidad jerárquica por rol (reglamento, actas, balances y avisos).</span><span data-en>Documents and notices with tiered visibility by role (bylaws, minutes, statements and notices).</span></li><li><b data-es>29-oct-2026</b><b data-en>29-Oct-2026</b> <span data-es>Publicación de la vitrina, con su presentación en PDF descargable.</span><span data-en>Showcase published, with a downloadable PDF presentation.</span></li></ul>
-<p class="nota"><a href="https://github.com/rjblancos/condoku-showcase/blob/main/CHANGELOG.md">CHANGELOG.md</a></p>
-
-<footer>© 2026 Kusarive Solutions LLC.</footer>
-</div>
+<div class="visor" hidden role="dialog" aria-modal="true"><button type="button" aria-label="Cerrar">×</button><div><img alt=""><p></p></div></div>
 
 <script>
 (function(){
-  var html=document.documentElement;
-  function poner(l){
-    html.lang=l;
-    document.querySelectorAll('.idioma button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
-    try{localStorage.setItem('idioma',l)}catch(e){}
-  }
-  document.querySelectorAll('.idioma button').forEach(function(b){b.addEventListener('click',function(){poner(b.dataset.l)})});
-  var g=null;try{g=localStorage.getItem('idioma')}catch(e){}
-  poner(g||((navigator.language||'es').slice(0,2)==='en'?'en':'es'));
+  var raiz=document.documentElement;
+  function idioma(l){raiz.lang=l;document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('idioma',l)}catch(e){}}
+  var guardado=null;try{guardado=localStorage.getItem('idioma')}catch(e){}
+  idioma(guardado==='en'?'en':'es');
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){idioma(b.dataset.lang)}});
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function abrir(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){t.onclick=function(){abrir(t)};t.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];abrir(n);n.focus()}}});
+  if(tabs.length)abrir(tabs[0]);
+
+  var visor=document.querySelector('.visor'),vi=visor.querySelector('img'),vp=visor.querySelector('p');
+  document.querySelectorAll('.galeria figure,.moviles figure').forEach(function(f){f.tabIndex=0;function ver(){var im=f.querySelector('img');vi.src=im.src;vi.alt=im.alt;var c=f.querySelector('figcaption:not([hidden])');var cs=[].slice.call(f.querySelectorAll('figcaption')).filter(function(x){return getComputedStyle(x).display!=='none'});vp.textContent=cs.length?cs[0].textContent:'';visor.hidden=false}f.onclick=ver;f.onkeydown=function(e){if(e.key==='Enter')ver()}});
+  function cerrar(){visor.hidden=true}visor.onclick=function(e){if(e.target!==vi)cerrar()};document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.revela').forEach(function(s){io.observe(s)})}else{document.querySelectorAll('.revela').forEach(function(s){s.classList.add('visto')})}
 })();
 </script>
 </body>
