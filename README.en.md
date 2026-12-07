@@ -42,6 +42,9 @@ everyone sees exactly what concerns them.
   entry behind every payment, expense and receipt. A posted entry is corrected
   with a reversing entry, never by editing the original. Expenses are recorded
   as drafts and approved before they affect anyone's dues.
+- **Suppliers in plain sight.** Each supplier with its contact, payment
+  details and approved total; they are also created on their own when an
+  expense is recorded with a new name.
 - **Dollars and bolívars on every receipt.** The day's rate is stored with
   every transaction, so a receipt from months ago stays exact without
   recalculation. The same mechanism adapts to each country's currency.
@@ -92,6 +95,10 @@ everyone sees exactly what concerns them.
 | Management company portfolio | Condominium users |
 |---|---|
 | ![Portfolio](capturas/administradora-contexto.jpg) | ![Users](capturas/admin-usuarios.jpg) |
+
+| Suppliers | New journal entry, with account search |
+|---|---|
+| ![Suppliers](capturas/contador-proveedores.jpg) | ![New entry](capturas/contador-asiento-nuevo.jpg) |
 
 **On the phone:**
 
@@ -165,6 +172,7 @@ what weighs on you most today, collections, accounting or gate access.
 
 ## What's new
 
+- **Dec 7, 2026** · Suppliers as their own accounting module, with payment details and the approved total for each; long lists, such as ledger accounts, are searched by typing, and every journal entry takes as many lines as needed.
 - **Dec 5, 2026** · One-click public demo per role, no password: every visitor gets their own complete condominium, with every state of every module.
 - **Nov 5, 2026** · Photo or PDF evidence on tickets and logbook entries, visitor photo at the gate, pets per unit and search across units, directory and tickets.
 - **Nov 2, 2026** · Live in production.

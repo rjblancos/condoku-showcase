@@ -44,6 +44,9 @@ persona ve exactamente lo que le corresponde.
   aprobado se corrige con un asiento de reverso, nunca editando el original.
   Los gastos se registran en borrador y se aprueban antes de afectar la cuota
   de nadie.
+- **Proveedores a la vista.** Cada proveedor con su contacto, sus datos para
+  pagarle y lo aprobado a su nombre; también se crean solos al registrar un
+  gasto con un nombre nuevo.
 - **Dólares y bolívares en cada recibo.** La tasa del día queda guardada en
   cada movimiento, así que un recibo de hace meses sigue exacto sin recalcular
   nada. El mismo mecanismo se adapta a la moneda de cada país.
@@ -96,6 +99,10 @@ persona ve exactamente lo que le corresponde.
 | Cartera de la administradora | Usuarios del condominio |
 |---|---|
 | ![Contexto](capturas/administradora-contexto.jpg) | ![Usuarios](capturas/admin-usuarios.jpg) |
+
+| Proveedores | Asiento nuevo, con buscador de cuentas |
+|---|---|
+| ![Proveedores](capturas/contador-proveedores.jpg) | ![Asiento nuevo](capturas/contador-asiento-nuevo.jpg) |
 
 **En el teléfono:**
 
@@ -168,6 +175,7 @@ pesa más hoy, cobranza, contabilidad o portería.
 
 ## Novedades
 
+- **7-dic-2026** · Proveedores como módulo propio de contabilidad, con sus datos de pago y lo aprobado a cada uno; las listas largas, como las cuentas contables, se buscan escribiendo, y cada asiento admite las líneas que haga falta.
 - **5-dic-2026** · Demo pública con un clic por rol, sin contraseña: cada visitante recibe su propio condominio completo, con todos los estados de cada módulo.
 - **5-nov-2026** · Evidencia en foto o PDF en tickets y novedades, foto del visitante en portería, mascotas por unidad y buscador en unidades, directorio y tickets.
 - **2-nov-2026** · En producción.
